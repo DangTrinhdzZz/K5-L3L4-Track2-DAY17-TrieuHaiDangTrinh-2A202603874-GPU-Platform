@@ -1,0 +1,49 @@
+{
+  "time": 1796145584.1986785,
+  "shard": {
+    "n": 4,
+    "total": 6000,
+    "processed_once": 6000,
+    "duplicates": 0,
+    "missing": 0,
+    "per_worker": {
+      "0": 278,
+      "2": 635,
+      "1": 3039,
+      "3": 2048
+    },
+    "per_worker_s": {
+      "0": 0.24851800000033109,
+      "2": 0.3843851999990875,
+      "1": 1.9989522000032593,
+      "3": 1.3943644000028144
+    },
+    "wall_s": 3.465280600001279,
+    "imbalance": 2.026,
+    "time": 1796145567.602148
+  },
+  "autoscale_cpu_sim": {
+    "seed": 123,
+    "cold_s": 20.0,
+    "p95_wait_s": 109,
+    "slo_violation_rate": 0.9117840684660962,
+    "worker_seconds": 193.0,
+    "late_task_seconds": 79671.0,
+    "cost": 16127.2,
+    "scale_changes": 0,
+    "served": 1519,
+    "time": 1796145564.1168587
+  },
+  "autoscale_queue_sim": {
+    "seed": 123,
+    "cold_s": 20.0,
+    "p95_wait_s": 14,
+    "slo_violation_rate": 0.7926267281105991,
+    "worker_seconds": 385.0,
+    "late_task_seconds": 8703.0,
+    "cost": 2125.6000000000004,
+    "scale_changes": 11,
+    "served": 1519,
+    "time": 1796145564.2023408
+  }
+}

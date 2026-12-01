@@ -58,7 +58,27 @@ def policy_queue(obs: Obs, mem: dict) -> int:
       * a burst that lasts less than one cold start
       * scaling down too eagerly, then paying the cold start again
     """
-    raise NotImplementedError("TODO: section 2, stage 6")
+    current = max(MIN_WORKERS, obs.ready + obs.starting)
+    capacity = max(obs.capacity, 1e-9)
+    interval_capacity = capacity * DECIDE_EVERY
+    # Size from work currently waiting, but discount workers still in cold start
+    # because they are not serving yet. Keep a small warm cushion for bursts.
+    needed_ready = math.ceil(obs.waiting / max(interval_capacity, 1e-9))
+    target = max(MIN_WORKERS, needed_ready)
+    if obs.waiting > 0:
+        target = max(target, obs.ready + 1)
+        if obs.cold_s > DECIDE_EVERY:
+            target = max(target, math.ceil(obs.waiting / max(capacity * obs.cold_s, 1e-9)))
+    else:
+        # Avoid repeatedly paying cold start for transient gaps.
+        last_busy = mem.get("last_busy_t", obs.t)
+        if obs.running or obs.starting:
+            mem["last_busy_t"] = obs.t
+        elif obs.t - last_busy < 30:
+            target = current
+        else:
+            target = MIN_WORKERS
+    return min(MAX_WORKERS, max(MIN_WORKERS, target))
 
 
 POLICIES = {"cpu": policy_cpu, "queue": policy_queue}
