@@ -1,0 +1,6 @@
+# AI-assisted pre-experiment predictions, prepared before the official matrix.
+# n_workers=8 follows the verified local environment recommendation.
+n_workers: 8
+w1_route_cost:   {threads: 0.95, processes: 3.20, async: 1.00, why: "Pure Python is GIL-bound; processes should scale, while threads and async add overhead."}
+w2_checksum:     {threads: 2.40, processes: 2.80, async: 1.00, why: "hashlib releases the GIL in native code, so threads should overlap; processes add startup and IPC overhead."}
+w3_remote_call:  {threads: 7.20, processes: 6.50, async: 7.80, why: "The workload waits on IO; threads and async should overlap requests, with async avoiding thread overhead."}
