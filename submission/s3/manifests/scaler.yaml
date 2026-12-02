@@ -1,0 +1,10 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: gpu-classifier-queue}
+spec:
+  scaleTargetRef: {name: gpu-classifier}
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  triggers:
+    - type: prometheus
+      metadata: {serverAddress: http://prometheus.monitoring.svc, metricName: classifier_queue_depth, query: classifier_queue_depth, threshold: "20"}

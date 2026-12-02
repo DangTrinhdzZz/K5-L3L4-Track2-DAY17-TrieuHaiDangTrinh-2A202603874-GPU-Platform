@@ -1,0 +1,48 @@
+app:
+  name: Parcel image classification
+  one_line: Classify parcel-camera crops at sorting stations.
+load:
+  peak_rps: 20
+  peak_to_avg: 3
+  slo_p95_ms: 250
+  assumption_why: Illustrative peak for one regional station fleet; it is a planning assumption, not a measured traffic trace.
+tiers:
+  - name: request-preprocessor
+    kind: Deployment
+    bound: cpu
+    load_share: 1.0
+    per_replica_rps: 40
+    target_util: 0.7
+    replicas_peak: 1
+    replicas_min: 1
+    latency_s: 0.01
+    in_flight: 0.2
+    cold_start_s: 2
+    scale_signal: queue_depth
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: gpu-classifier
+    kind: InferenceService
+    bound: gpu
+    load_share: 1.0
+    per_replica_rps: 1112.9128551919684
+    target_util: 0.7
+    replicas_peak: 1
+    replicas_min: 1
+    latency_s: 0.007973730005323887
+    in_flight: 0.15947460010647774
+    cold_start_s: 0.1948320999945281
+    scale_signal: queue_depth
+    gpu: {type: NVIDIA RTX 3050-class, per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 1112.9128551919684, T_cold_s: 0.1948320999945281}
+  from_s2: {queue_policy_p95_wait_s: 5, cpu_policy_p95_wait_s: 109}
+cost:
+  gpu_hour_usd: 0.35
+  gpu_hours_per_day_min: 24
+  gpu_hours_per_day_peak: 24
+  usd_per_1k_requests: 0.0048611111
+failure_modes:
+  - {what: GPU classifier OOM, detect: GPU memory watermark and restart count, respond: reduce batch size and route overflow to a CPU fallback}
+  - {what: queue burst exceeds SLO, detect: queue depth and p95 wait, respond: scale queue policy workers and apply bounded admission control}
+  - {what: model initialization is not ready, detect: readiness probe and cold-start latency, respond: keep pod out of service until model-loaded probe succeeds}
+  - {what: uneven parcel shard load, detect: per-worker processed-count ratio, respond: rebalance using full parcel-id hashing}

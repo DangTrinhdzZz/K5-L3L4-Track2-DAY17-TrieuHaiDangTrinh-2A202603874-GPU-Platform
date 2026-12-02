@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-classifier
+  labels: {app: parcel-classifier, tier: gpu}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: parcel-classifier, tier: gpu}}
+  template:
+    metadata: {labels: {app: parcel-classifier, tier: gpu}}
+    spec:
+      containers:
+        - name: classifier
+          image: example.invalid/parcel-classifier:latest
+          ports: [{containerPort: 8080}]
+          resources:
+            requests: {cpu: "500m", memory: "2Gi", nvidia.com/gpu: "1"}
+            limits: {cpu: "2", memory: "4Gi", nvidia.com/gpu: "1"}
+          readinessProbe: {httpGet: {path: "/ready?model_loaded=true", port: 8080}, periodSeconds: 5}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: gpu-classifier}
+spec:
+  selector: {app: parcel-classifier, tier: gpu}
+  ports: [{port: 8080, targetPort: 8080}]

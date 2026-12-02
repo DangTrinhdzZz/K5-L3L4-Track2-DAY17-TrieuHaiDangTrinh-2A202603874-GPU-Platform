@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: parcel-preprocessor, labels: {app: parcel-classifier, tier: cpu}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: parcel-classifier, tier: cpu}}
+  template:
+    metadata: {labels: {app: parcel-classifier, tier: cpu}}
+    spec:
+      containers:
+        - name: preprocessor
+          image: example.invalid/parcel-preprocessor:latest
+          ports: [{containerPort: 8081}]
+          resources:
+            requests: {cpu: "250m", memory: "256Mi"}
+            limits: {cpu: "1", memory: "1Gi"}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 5}
