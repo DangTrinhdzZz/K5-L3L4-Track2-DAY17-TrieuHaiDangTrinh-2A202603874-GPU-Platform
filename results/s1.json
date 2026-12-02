@@ -1,0 +1,11 @@
+{
+  "source": "bench_pinned_transfer.json",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "valid": true,
+  "X_gpu_img_s": 1112.9128551919684,
+  "batch": 16,
+  "p50_ms": 6.750400003511459,
+  "p95_ms": 7.973730005323887,
+  "T_cold_s": 0.1948320999945281,
+  "time": 1796185379.4931755
+}

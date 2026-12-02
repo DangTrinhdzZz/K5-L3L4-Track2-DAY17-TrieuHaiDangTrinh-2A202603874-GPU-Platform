@@ -1,0 +1,36 @@
+{
+  "w": "w1",
+  "mode": "processes",
+  "seconds": {
+    "1": 2.8747113999997964,
+    "2": 1.8842395999963628,
+    "4": 1.5568078000069363,
+    "8": 3.139095200007432
+  },
+  "time": 1796185110.145799,
+  "fingerprint": {
+    "python": "3.12.10",
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "cpu_count": 8,
+    "node_hash": "af01679c5daa",
+    "time": 1796185110.2314346,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "driver": "591.66",
+      "memory": "6144 MiB",
+      "uuid_hash": "efb3792499d1"
+    },
+    "torch": "2.9.1+cu128",
+    "torch_cuda": "12.8",
+    "torch_hip": null,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "capability": [
+      8,
+      6
+    ],
+    "cudnn": 91002,
+    "mps_available": false
+  }
+}
